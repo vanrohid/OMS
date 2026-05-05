@@ -1,0 +1,22 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: service-registry
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:${server.port}/eureka/
+  server:
+    enable-self-preservation: false
+    renewal-percent-threshold: 0.85
+
+logging:
+  level:
+    com.example.serviceregistry: DEBUG
+    com.netflix.eureka: DEBUG
+    com.netflix.discovery: DEBUG
